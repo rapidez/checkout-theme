@@ -10,8 +10,8 @@
             </div>
             @include('rapidez-ct::cart.partials.product.alert')
             <div v-for="option in config.cart_attributes">
-                <template v-if="item.product.attribute_values?.[option] && typeof item.product.attribute_values[option] === 'object'">
-                    @{{ option }}: <span v-html="item.product.attribute_values[option]?.join(', ')"></span>
+                <template v-if="item.product.attribute_values?.[option]?.value?.length">
+                    @{{ item.product.attribute_values[option].label }}: <span v-html="item.product.attribute_values[option].value.join(', ')"></span>
                 </template>
             </div>
         </div>

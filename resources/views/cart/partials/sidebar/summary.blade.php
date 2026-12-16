@@ -13,7 +13,7 @@
                 <template v-if="address?.selected_shipping_method">
                     <dt>
                         @lang('Shipping')
-                        <small class="text-muted">@{{ address.selected_shipping_method.carrier_title }} - @{{ address.selected_shipping_method.method_title }}</small>
+                        <small class="text-muted">@{{ [address.selected_shipping_method.carrier_title, address.selected_shipping_method.method_title].filter(Boolean).join(' - ') }}</small>
                     </dt>
                     <dd v-if="showTax">@{{ window.price(address.selected_shipping_method.price_incl_tax.value) }}</dd>
                     <dd v-else>@{{ window.price(address.selected_shipping_method.price_excl_tax.value) }}</dd>
@@ -39,7 +39,8 @@
             </div>
         </template>
         <div class="font-medium">
-            <dt>@lang('Total')</dt>
+            <dt v-if="showTax">@lang('Total')</dt>
+            <dt v-else>@lang('Total excl. VAT')</dt>
             <dd v-if="showTax">@{{ window.price(cart.value.prices.grand_total.value) }}</dd>
             <dd v-else>@{{ window.price(cart.value.prices.grand_total.value - cart.value.taxTotal) }}</dd>
         </div>
