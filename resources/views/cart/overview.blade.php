@@ -6,7 +6,7 @@
 
 @section('content')
     <graphql
-        v-if="mask"
+        v-if="mask?.value"
         :query="'query getCart($cart_id: String!) { cart (cart_id: $cart_id) { ...cart } } ' + config.fragments.cart"
         :variables="{ cart_id: mask.value }"
         :callback="updateCart"

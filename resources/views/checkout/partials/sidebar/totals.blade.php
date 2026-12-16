@@ -12,10 +12,10 @@
         <dt>
             @lang('Shipping')<br>
             <small v-cloak>
-                @{{ cart.value.shipping_addresses[0]?.selected_shipping_method.carrier_title }} - @{{ cart.value.shipping_addresses[0]?.selected_shipping_method.method_title }}
+                @{{ [cart.value.shipping_addresses[0]?.selected_shipping_method.carrier_title, cart.value.shipping_addresses[0]?.selected_shipping_method.method_title].filter(Boolean).join(' - ') }}
             </small>
         </dt>
-        <dd v-cloak v-if="cart.value.shipping_addresses?.[0]?.selected_shipping_method.amount.value > 0">@{{ window.price(cart.value.shipping_addresses?.[0]?.selected_shipping_method.amount.value) }}</dd>
+        <dd v-cloak v-if="cart.value.shipping_addresses?.[0]?.selected_shipping_method.amount.value > 0">@{{ window.price(cart.value.shipping_addresses?.[0]?.selected_shipping_method[showTax ? 'price_incl_tax' : 'price_excl_tax'].value) }}</dd>
         <dd v-else class="text-primary font-medium">
             @lang('Free')
         </dd>
